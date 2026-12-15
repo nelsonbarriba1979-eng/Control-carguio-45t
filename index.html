@@ -1,34 +1,8 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Control Carguio 45t - Simple</title>
-<style>body{font-family:sans-serif;background:#0f172a;color:white;padding:12px} .card{background:#1e293b;padding:14px;border-radius:12px;margin-bottom:12px} input,select{width:100%;padding:12px;font-size:20px;margin:6px 0;border-radius:8px;border:none} button{width:100%;padding:15px;font-size:20px;border:none;border-radius:10px;background:#22c55e;color:white;font-weight:bold;margin-top:8px} .big{font-size:42px;text-align:center;font-weight:900;color:#facc15;margin:10px 0} .small{font-size:16px;text-align:center} table{width:100%;font-size:14px;border-collapse:collapse} th,td{border:1px solid #475569;padding:6px;text-align:center}</style></head>
-<body>
-<h2 style="text-align:center">CONTROL CARGUIO 45T<br><span style="font-size:14px">Vista Simple - Nasar / AG</span></h2>
-
-<div class="card">
-<b>1. CONFIGURACION DEL DIA</b>
-<label>Turno</label><select id="turno"><option>Día</option><option>Noche</option></select>
-<label>Diferencia de calibración de hoy (kg)</label><input id="dif" type="number" value="400">
-<p class="small">Si hoy es 400 pones 400, si es 600 pones 600</p>
-</div>
-
-<div class="card">
-<b>2. NUEVO CAMION</b>
+ <div class="card">
+<b>NUEVO CAMION - VISTA SIMPLE</b>
 <label>N° Camión</label><input id="camion" type="number" placeholder="Ej: 1236" oninput="buscarEmpresa()">
 <label>Empresa</label><select id="empresaSel"><option>Nasar (MZ)</option><option>AG</option><option>Otra</option></select>
-<label>Tara que da el chofer (kg)</label><input id="tara" type="number" placeholder="Ej: 15400" oninput="calcular()">
+<label>Tara (kg)</label><input id="tara" type="number" placeholder="Ej: 15400" oninput="calcular()">
 <div class="big" id="resultado">CARGAR: -</div>
-<p class="small" id="detalle"></p>
-<button onclick="guardarCamion()">GUARDAR CAMION</button>
+<button onclick="guardarCamion()">Guardar</button>
 </div>
-
-<div class="card">
-<b>LISTA DEL DIA - <span id="contador">0 camiones</span></b>
-<div style="overflow-x:auto"><table><thead><tr><th>Camión</th><th>Empresa</th><th>Tara</th><th>Cargar</th></tr></thead><tbody id="lista"></tbody></table></div>
-<button style="background:#3b82f6" onclick="exportarExcel()">Exportar Excel para WhatsApp</button>
-<button style="background:#f59e0b" onclick="window.print()">Exportar PDF / Imprimir</button>
-<button style="background:#ef4444" onclick="borrarDia()">Borrar día</button>
-</div>
-
-<script>
-const mapa={1051:"Nasar (MZ)",894:"Nasar (MZ)",1241:"Nasar (MZ)",1335:"Nasar (MZ)",1049:"Nasar (MZ)",911:"Nasar (MZ)",1236:"Nasar (MZ)",1136:"Nasar (MZ
