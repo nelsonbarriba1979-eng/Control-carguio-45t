@@ -7,32 +7,34 @@
 <div class="card">
 <b>1. CONFIGURACION DEL DIA</b>
 <label>Turno</label><select id="turno"><option>Día</option><option>Noche</option></select>
-<label>Diferencia de calibración de hoy (kg)</label><input id="dif" type="number" value="400">
+<label>Diferencia de calibración de hoy (kg) - SOLO PARA PANTALLA</label><input id="dif" type="number" value="400">
 </div>
 <div class="card">
 <b>2. NUEVO CAMION</b>
-<label>N° Camión</label><input id="camion" type="number" placeholder="Ej: 1236" oninput="buscarEmpresa()">
+<label>N° Camión</label><input id="camion" type="number" placeholder="Ej: 1361" oninput="buscarEmpresa()">
 <label>Empresa</label><select id="empresaSel"><option>Nasar (MZ)</option><option>AG</option><option>Otra</option></select>
-<label>Tara que da el chofer (kg)</label><input id="tara" type="number" placeholder="Ej: 15400" oninput="calcular()">
+<label>Lote</label><input id="lote" type="number" placeholder="Ej: 23">
+<label>Tara que da el chofer (kg)</label><input id="tara" type="number" placeholder="Ej: 15980" oninput="calcular()">
 <div class="big" id="resultado">CARGAR: -</div>
 <p class="small" id="detalle" style="color:#facc15;font-size:20px;font-weight:bold"></p>
+<p class="small" id="detallePlanilla" style="color:white;font-size:14px"></p>
 <button onclick="guardarCamion()">GUARDAR CAMION</button>
 </div>
 <div class="card">
-<b>LISTA DEL DIA - <span id="contador">0 camiones</span></b>
-<div style="overflow-x:auto"><table><thead><tr><th>Camión</th><th>Empresa</th><th>Tara</th><th>Cargar</th></tr></thead><tbody id="lista"></tbody></table></div>
-<button style="background:#3b82f6" onclick="exportarExcel()">Exportar Excel para WhatsApp</button>
-<button style="background:#f59e0b" onclick="window.print()">Exportar PDF / Imprimir</button>
+<b>LISTA DEL DIA - <span id="contador">0 camiones</span> - TOTAL PLANILLA: <span id="totalPlanilla">0</span></b>
+<div style="overflow-x:auto"><table><thead><tr><th>Camión</th><th>Empresa</th><th>Lote</th><th>Tara</th><th>Cargar Planilla</th></tr></thead><tbody id="lista"></tbody></table></div>
+<button style="background:#3b82f6" onclick="exportarExcel()">Exportar Excel para WhatsApp - SIN los 600</button>
+<button style="background:#f59e0b" onclick="window.print()">Exportar PDF / Imprimir - SIN los 600</button>
 <button style="background:#ef4444" onclick="borrarDia()">Borrar día</button>
 </div>
 <script>
 const mapa={1051:"Nasar (MZ)",894:"Nasar (MZ)",1241:"Nasar (MZ)",1335:"Nasar (MZ)",1049:"Nasar (MZ)",911:"Nasar (MZ)",1236:"Nasar (MZ)",1136:"Nasar (MZ)"};
 let lista=JSON.parse(localStorage.getItem("lista45")||"[]");
 function buscarEmpresa(){let n=document.getElementById("camion").value;if(mapa[n]){document.getElementById("empresaSel").value=mapa[n];}calcular();}
-function calcular(){let tara=parseInt(document.getElementById("tara").value||0);let d=parseInt(document.getElementById("dif").value||0);if(!tara)return;let bruto=45000-tara;let cargar=bruto-d;document.getElementById("resultado").innerText="CARGAR: "+cargar.toLocaleString("es-CL")+" KG";document.getElementById("detalle").innerText="45.000 - "+tara.toLocaleString("es-CL")+" = "+bruto.toLocaleString("es-CL")+" - "+d+" = "+cargar.toLocaleString("es-CL");}
-function guardarCamion(){let camion=document.getElementById("camion").value;let tara=parseInt(document.getElementById("tara").value);let d=parseInt(document.getElementById("dif").value||0);if(!camion||!tara){alert("Falta camión o tara");return;}let empresa=document.getElementById("empresaSel").value;let cargar=45000-tara-d;lista.push({camion,empresa,tara,cargar});localStorage.setItem("lista45",JSON.stringify(lista));mostrar();document.getElementById("camion").value="";document.getElementById("tara").value="";document.getElementById("resultado").innerText="CARGAR: -";document.getElementById("detalle").innerText="";}
-function mostrar(){let tbody=document.getElementById("lista");tbody.innerHTML="";lista.forEach(r=>{tbody.innerHTML+="<tr><td>"+r.camion+"</td><td>"+r.empresa+"</td><td>"+r.tara+"</td><td>"+r.cargar+"</td></tr>";});document.getElementById("contador").innerText=lista.length+" camiones";}
-function exportarExcel(){let csv="Camion,Empresa,Tara,Cargar\n";lista.forEach(r=>{csv+=r.camion+","+r.empresa+","+r.tara+","+r.cargar+"\n";});let blob=new Blob([csv],{type:"text/csv"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="control_carguio.csv";a.click();}
+function calcular(){let tara=parseInt(document.getElementById("tara").value||0);let d=parseInt(document.getElementById("dif").value||0);if(!tara)return;let bruto=45000-tara;let cargar=bruto-d;document.getElementById("resultado").innerText="CARGAR: "+cargar.toLocaleString("es-CL")+" KG";document.getElementById("detalle").innerText="PANTALLA: 45.000 - "+tara.toLocaleString("es-CL")+" = "+bruto.toLocaleString("es-CL")+" - "+d+" = "+cargar.toLocaleString("es-CL");document.getElementById("detallePlanilla").innerText="PLANILLA: 45.000 - "+tara.toLocaleString("es-CL")+" = "+bruto.toLocaleString("es-CL");}
+function guardarCamion(){let camion=document.getElementById("camion").value;let lote=document.getElementById("lote").value;let tara=parseInt(document.getElementById("tara").value);let d=parseInt(document.getElementById("dif").value||0);if(!camion||!tara){alert("Falta camión o tara");return;}let empresa=document.getElementById("empresaSel").value;let bruto=45000-tara;let cargar=bruto-d;lista.push({camion,empresa,lote,tara,bruto,cargar});localStorage.setItem("lista45",JSON.stringify(lista));mostrar();document.getElementById("camion").value="";document.getElementById("lote").value="";document.getElementById("tara").value="";document.getElementById("resultado").innerText="CARGAR: -";document.getElementById("detalle").innerText="";document.getElementById("detallePlanilla").innerText="";}
+function mostrar(){let tbody=document.getElementById("lista");tbody.innerHTML="";let total=0;lista.forEach(r=>{total+=r.bruto;tbody.innerHTML+="<tr><td>"+r.camion+"</td><td>"+r.empresa+"</td><td>"+r.lote+"</td><td>"+r.tara.toLocaleString("es-CL")+"</td><td>"+r.bruto.toLocaleString("es-CL")+"</td></tr>";});document.getElementById("contador").innerText=lista.length+" camiones";document.getElementById("totalPlanilla").innerText=total.toLocaleString("es-CL");}
+function exportarExcel(){let csv="Fecha,Turno,Diferencia Solo Pantalla,Camion,Empresa,Lote,Tara,Cargar Planilla (45-Tara)\n";let hoy=new Date().toLocaleDateString("es-CL");let turno=document.getElementById("turno").value;let dif=document.getElementById("dif").value;lista.forEach(r=>{csv+=hoy+","+turno+","+dif+","+r.camion+","+r.empresa+","+r.lote+","+r.tara+","+r.bruto+"\n";});let blob=new Blob([csv],{type:"text/csv"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="control_carguio_planilla.csv";a.click();}
 function borrarDia(){if(confirm("¿Borrar todo el día?")){lista=[];localStorage.removeItem("lista45");mostrar();}}
 mostrar();
 </script></body></html>
