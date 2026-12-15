@@ -1,8 +1,43 @@
- <div class="card">
-<b>NUEVO CAMION - VISTA SIMPLE</b>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Control Carguio 45t - Simple</title>
+<style>body{font-family:sans-serif;background:#0f172a;color:white;padding:12px} .card{background:#1e293b;padding:14px;border-radius:12px;margin-bottom:12px} input,select{width:100%;padding:12px;font-size:20px;margin:6px 0;border-radius:8px;border:none} button{width:100%;padding:15px;font-size:20px;border:none;border-radius:10px;background:#22c55e;color:white;font-weight:bold;margin-top:8px} .big{font-size:42px;text-align:center;font-weight:900;color:#facc15;margin:10px 0} .small{font-size:16px;text-align:center} table{width:100%;font-size:14px;border-collapse:collapse} th,td{border:1px solid #475569;padding:6px;text-align:center}</style></head>
+<body>
+<h2 style="text-align:center">CONTROL CARGUIO 45T<br><span style="font-size:14px">Vista Simple - Nasar / AG</span></h2>
+
+<div class="card">
+<b>1. CONFIGURACION DEL DIA</b>
+<label>Turno</label><select id="turno"><option>Día</option><option>Noche</option></select>
+<label>Diferencia de calibración de hoy (kg)</label><input id="dif" type="number" value="400">
+<p class="small">Si hoy es 400 pones 400, si es 600 pones 600</p>
+</div>
+
+<div class="card">
+<b>2. NUEVO CAMION</b>
 <label>N° Camión</label><input id="camion" type="number" placeholder="Ej: 1236" oninput="buscarEmpresa()">
 <label>Empresa</label><select id="empresaSel"><option>Nasar (MZ)</option><option>AG</option><option>Otra</option></select>
-<label>Tara (kg)</label><input id="tara" type="number" placeholder="Ej: 15400" oninput="calcular()">
+<label>Tara que da el chofer (kg)</label><input id="tara" type="number" placeholder="Ej: 15400" oninput="calcular()">
 <div class="big" id="resultado">CARGAR: -</div>
-<button onclick="guardarCamion()">Guardar</button>
+<p class="small" id="detalle"></p>
+<button onclick="guardarCamion()">GUARDAR CAMION</button>
 </div>
+
+<div class="card">
+<b>LISTA DEL DIA - <span id="contador">0 camiones</span></b>
+<div style="overflow-x:auto"><table><thead><tr><th>Camión</th><th>Empresa</th><th>Tara</th><th>Cargar</th></tr></thead><tbody id="lista"></tbody></table></div>
+<button style="background:#3b82f6" onclick="exportarExcel()">Exportar Excel para WhatsApp</button>
+<button style="background:#f59e0b" onclick="window.print()">Exportar PDF / Imprimir</button>
+<button style="background:#ef4444" onclick="borrarDia()">Borrar día</button>
+</div>
+
+<script>
+const mapa={1051:"Nasar (MZ)",894:"Nasar (MZ)",1241:"Nasar (MZ)",1335:"Nasar (MZ)",1049:"Nasar (MZ)",911:"Nasar (MZ)",1236:"Nasar (MZ)",1136:"Nasar (MZ)"};
+let lista=JSON.parse(localStorage.getItem("lista45")||"[]");
+function buscarEmpresa(){let n=document.getElementById("camion").value;if(mapa[n]){document.getElementById("empresaSel").value=mapa[n];}calcular();}
+function calcular(){let tara=parseInt(document.getElementById("tara").value||0);let d=parseInt(document.getElementById("dif").value||0);if(!tara)return;let cargar=45000-tara-d;document.getElementById("resultado").innerText="CARGAR: "+cargar.toLocaleString("es-CL")+" KG";document.getElementById("detalle").innerText="45.000 - "+tara+" - "+d+" = "+cargar;}
+function guardarCamion(){let camion=document.getElementById("camion").value;let tara=parseInt(document.getElementById("tara").value);let d=parseInt(document.getElementById("dif").value||0);if(!camion||!tara){alert("Falta camión o tara");return;}let empresa=document.getElementById("empresaSel").value;let cargar=45000-tara-d;lista.push({camion,empresa,tara,cargar});localStorage.setItem("lista45",JSON.stringify(lista));mostrar();document.getElementById("camion").value="";document.getElementById("tara").value="";document.getElementById("resultado").innerText="CARGAR: -";document.getElementById("detalle").innerText="";}
+function mostrar(){let tbody=document.getElementById("lista");tbody.innerHTML="";lista.forEach(r=>{tbody.innerHTML+="<tr><td>"+r.camion+"</td><td>"+r.empresa+"</td><td>"+r.tara+"</td><td>"+r.cargar+"</td></tr>";});document.getElementById("contador").innerText=lista.length+" camiones";}
+function exportarExcel(){let csv="Camion,Empresa,Tara,Cargar\n";lista.forEach(r=>{csv+=r.camion+","+r.empresa+","+r.tara+","+r.cargar+"\n";});let blob=new Blob([csv],{type:"text/csv"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="control_carguio.csv";a.click();}
+function borrarDia(){if(confirm("¿Borrar todo el día?")){lista=[];localStorage.removeItem("lista45");mostrar();}}
+mostrar();
+</script></body></html>
