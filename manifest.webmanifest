@@ -1,9 +1,22 @@
-{
-  "name": "Control de Carguío 45T",
-  "short_name": "Carguío 45T",
+
+}{
+  "name": "Control de Carguio 45t",
+  "short_name": "Carguio 45t",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f3f6f4",
-  "theme_color": "#173b32",
-  "description": "Registro y control de carga de camiones"
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Control de carguio 45 toneladas",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/860/860767.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/860/860767.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
