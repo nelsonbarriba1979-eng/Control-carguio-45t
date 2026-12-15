@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>Control de Carguío 45T</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#173b32;--green2:#23634f;--bg:#f3f6f4;--card:#fff;--ink:#18231e;--muted:#68756e;--line:#dce5df;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:#fff;padding:22px 16px 18px}header .top{max-width:850px;margin:auto;display:flex;gap:13px;align-items:center}
+.logo{width:48px;height:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:26px}
+h1{font-size:20px;margin:0}header p{margin:3px 0 0;color:#d5e7dd;font-size:13px}
+main{max-width:850px;margin:18px auto;padding:0 13px 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #10251a08}
+h2{font-size:17px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 5px}
+input,select{width:100%;border:1px solid #cbd8d0;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink);min-width:0}
+.field{margin-bottom:11px}.full{grid-column:1/-1}
+button{border:0;border-radius:11px;padding:12px 15px;font:600 15px system-ui;cursor:pointer;background:var(--green);color:white}
+button.secondary{background:#e8efeb;color:var(--green)}button.danger{background:#fff0ee;color:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f1f6f3;border-radius:12px;padding:12px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:20px;margin-top:4px}
+.progress{height:10px;border-radius:20px;background:#e7eee9;overflow:hidden;margin:12px 0 5px}.progress span{display:block;height:100%;background:#2b805e;width:0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;padding:5px 9px;border-radius:30px;background:#e8efeb;color:var(--green);font-size:12px;font-weight:650}
+.alert{padding:11px;border-radius:10px;background:#fff4e5;color:#8a4b08;font-size:13px;margin-top:10px}.good{background:#eaf6ee;color:#17633c}.bad{background:#fff0ee;color:var(--red)}
+.hidden{display:none}.right{text-align:right}.total{font-size:27px;font-weight:750;color:var(--green)}
+@media(max-width:540px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.card{padding:14px}}
+@media print{header,.no-print,#entry,#bucketCard,.actions,.deleteBtn{display:none!important}body{background:#fff}main{margin:0;max-width:none;padding:0}.card{box-shadow:none;border:0;padding:0;margin:0 0 15px}.printOnly{display:block!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">🚚</div><div><h1>CONTROL DE CARGUÍO 45T</h1><p>Registro de camiones · Control de baldes · Informe diario</p></div></div></header>
+<main>
+<section class="card no-print">
+ <div class="grid">
+  <div class="field"><label for="workDate">Fecha de trabajo</label><input id="workDate" type="date"></div>
+  <div class="field"><label for="shift">Turno</label><select id="shift"><option>Día</option><option>Noche</option></select></div>
+ </div>
+ <div class="muted">Los registros se guardan en este dispositivo. Selecciona fecha y turno para consultar la producción.</div>
+</section>
+
+<section class="card" id="entry">
+ <h2>1. Datos del camión</h2>
+ <div class="grid">
+  <div class="field"><label for="equipment">Número de equipo</label><input id="equipment" placeholder="Ej. 125"></div>
+  <div class="field"><label for="company">Empresa</label><input id="company" placeholder="Nombre de empresa"></div>
+  <div class="field"><label for="lot">Número de lote</label><input id="lot" placeholder="Ej. 301"></div>
+  <div class="field"><label for="tare">Tara (kg)</label><input id="tare" type="number" min="1" inputmode="numeric" placeholder="Ej. 15000"></div>
+  <div class="field"><label for="maxGross">Peso bruto máximo (kg)</label><input id="maxGross" type="number" value="45000" min="1" inputmode="numeric"></div>
+  <div class="field"><label for="difference">Diferencia estimada romana (kg)</label><input id="difference" type="number" value="600" min="0" inputmode="numeric"></div>
+ </div>
+ <div class="muted">La diferencia se puede cambiar para cada camión. Se descuenta del margen de carga para fijar el objetivo de la balanza de la cargadora.</div>
+</section>
+
+<section class="card" id="bucketCard">
+ <h2>2. Carga acumulada por baldes</h2>
+ <div class="stats">
+  <div class="stat"><small>Objetivo de carga</small><strong id="target">—</strong></div>
+  <div class="stat"><small>Acumulado</small><strong id="loaded">0 kg</strong></div>
+  <div class="stat"><small>Falta cargar</small><strong id="remaining">—</strong></div>
+ </div>
+ <div class="progress"><span id="bar"></span></div>
+ <div id="status" class="muted">Ingresa tara y diferencia para calcular el objetivo.</div>
+ <div class="grid" style="margin-top:14px">
+  <div class="field"><label for="bucketWeight">Peso del balde (kg)</label><input id="bucketWeight" type="number" min="1" inputmode="numeric" placeholder="Peso indicado por la balanza"></div>
+  <div class="field" style="display:flex;align-items:end"><button id="addBucket" style="width:100%">+ Agregar balde</button></div>
+ </div>
+ <div id="bucketList" class="muted">Aún no hay baldes registrados.</div>
+ <div class="actions" style="margin-top:13px"><button class="secondary" id="undoBucket">Deshacer último</button><button class="secondary" id="clearBuckets">Limpiar baldes</button></div>
+ <div id="bucketAlert" class="alert hidden"></div>
+ <div class="actions" style="margin-top:14px"><button id="saveTruck">Guardar carga del camión</button></div>
+ <p class="muted">Registra el peso real de cada balde según la balanza. Si el último balde debe ser parcial, ingresa el peso parcial indicado por el sistema de pesaje.</p>
+</section>
+
+<section class="card">
+ <h2>3. Informe del día</h2>
+ <div class="stats">
+  <div class="stat"><small>Camiones del turno</small><strong id="truckCount">0</strong></div>
+  <div class="stat"><small>Carga registrada</small><strong id="shiftTotal">0 kg</strong></div>
+  <div class="stat"><small>Total día + noche</small><strong id="dayTotal">0 kg</strong></div>
+ </div>
+ <div class="tablewrap" style="margin-top:12px">
+ <table><thead><tr><th>Equipo</th><th>Empresa</th><th>Lote</th><th>Tara</th><th>Carga</th><th></th></tr></thead><tbody id="records"></tbody></table>
+ </div>
+ <p id="empty" class="muted">No hay cargas guardadas para esta fecha y turno.</p>
+ <div class="actions no-print" style="margin-top:14px">
+  <button id="share">Compartir WhatsApp</button><button class="secondary" id="print">Imprimir / PDF</button>
+ </div>
+ <div class="actions no-print" style="margin-top:9px"><button class="secondary" id="export">Descargar CSV</button></div>
+</section>
+<section class="card no-print">
+ <h2>Respaldo de registros</h2>
+ <p class="muted">Los datos quedan guardados en el almacenamiento local del navegador de este dispositivo. Exporta periódicamente el informe CSV para mantener una copia.</p>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$('workDate').value=today();
+let buckets=[];
+let records=JSON.parse(localStorage.getItem('carguio45_records')||'[]');
+const num=id=>Math.max(0,Number($(id).value)||0);
+const fmt=n=>Math.round(n).toLocaleString('es-CL');
+const target=()=>Math.max(0,num('maxGross')-num('tare')-num('difference'));
+const sum=()=>buckets.reduce((a,b)=>a+b,0);
+function updateCalc(){
+ const t=target(),s=sum(),r=t-s;
+ $('target').textContent=t?fmt(t)+' kg':'—';
+ $('loaded').textContent=fmt(s)+' kg';
+ $('remaining').textContent=t?fmt(Math.max(0,r))+' kg': '—';
+ $('bar').style.width=(t?Math.min(100,s/t*100):0)+'%';
+ $('status').textContent=t?(s>=t?'Objetivo de carga alcanzado. No agregues más material.':`Progreso: ${Math.min(100,s/t*100).toFixed(1)}%`):'Revisa la tara, el peso bruto máximo y la diferencia.';
+ $('bucketList').textContent=buckets.length?buckets.map((v,i)=>`Balde ${i+1}: ${fmt(v)} kg`).join(' · '):'Aún no hay baldes registrados.';
+}
+function save(){localStorage.setItem('carguio45_records',JSON.stringify(records))}
+function selected(){return records.filter(r=>r.date===$('workDate').value&&r.shift===$('shift').value)}
+function render(){
+ const list=selected(),day=records.filter(r=>r.date===$('workDate').value);
+ const total=list.reduce((a,r)=>a+r.load,0),dayTotal=day.reduce((a,r)=>a+r.load,0);
+ $('truckCount').textContent=list.length;$('shiftTotal').textContent=fmt(total)+' kg';$('dayTotal').textContent=fmt(dayTotal)+' kg';
+ $('records').innerHTML=list.map(r=>`<tr><td>${esc(r.equipment)}</td><td>${esc(r.company)}</td><td>${esc(r.lot)}</td><td>${fmt(r.tare)}</td><td><b>${fmt(r.load)}</b></td><td><button class="danger deleteBtn" data-id="${r.id}" style="padding:6px 9px">×</button></td></tr>`).join('');
+ $('empty').classList.toggle('hidden',list.length>0);
+ document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(confirm('¿Eliminar este registro?')){records=records.filter(r=>r.id!==b.dataset.id);save();render()}});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+['tare','difference','maxGross'].forEach(id=>$(id).addEventListener('input',updateCalc));
+$('workDate').onchange=render;$('shift').onchange=render;
+$('addBucket').onclick=()=>{
+ const w=num('bucketWeight'),t=target(),remaining=t-sum();
+ if(!w){alert('Ingresa el peso del balde en kg.');return}
+ if(!t){alert('Primero ingresa una tara válida.');return}
+ if(w>remaining){$('bucketAlert').textContent=`Este balde supera lo que falta por ${fmt(w-remaining)} kg. Ajusta el peso parcial o verifica el objetivo.`;$('bucketAlert').classList.remove('hidden');return}
+ buckets.push(w);$('bucketWeight').value='';$('bucketAlert').classList.add('hidden');updateCalc();
+};
+$('undoBucket').onclick=()=>{buckets.pop();updateCalc()};
+$('clearBuckets').onclick=()=>{if(confirm('¿Limpiar los baldes de este camión?')){buckets=[];updateCalc()}};
+$('saveTruck').onclick=()=>{
+ const equipment=$('equipment').value.trim(),company=$('company').value.trim(),lot=$('lot').value.trim(),tare=num('tare'),load=sum(),max=num('maxGross'),diff=num('difference');
+ if(!equipment||!company||!lot||!tare||!load){alert('Completa equipo, empresa, lote, tara y registra al menos un balde.');return}
+ if(tare+load>max-diff){alert('La carga supera el objetivo calculado. Revisa los datos antes de guardar.');return}
+ records.push({id:String(Date.now()),date:$('workDate').value,shift:$('shift').value,equipment,company,lot,tare,load,difference:diff,buckets:[...buckets],gross:tare+load});
+ save();buckets=[];['equipment','company','lot','tare','bucketWeight'].forEach(id=>$(id).value='');$('difference').value=$('shift').value==='Noche'?'600':'450';updateCalc();render();alert('Carga guardada correctamente.');
+};
+function reportText(){
+ const list=selected(),date=$('workDate').value,shift=$('shift').value;
+ const total=list.reduce((a,r)=>a+r.load,0);
+ let lines=[`CONTROL DE CARGUÍO 45T`,`Fecha: ${date}`,`Turno: ${shift}`,``,`Equipo | Empresa | Lote | Tara (kg) | Carga (kg)`];
+ list.forEach(r=>lines.push(`${r.equipment} | ${r.company} | ${r.lot} | ${fmt(r.tare)} | ${fmt(r.load)}`));
+ lines.push('',`Camiones: ${list.length}`,`Total carga: ${fmt(total)} kg (${(total/1000).toFixed(2)} toneladas)`);
+ return lines.join('\n');
+}
+$('share').onclick=()=>{const url='https://wa.me/?text='+encodeURIComponent(reportText());window.open(url,'_blank')};
+$('print').onclick=()=>window.print();
+$('export').onclick=()=>{
+ const list=selected(),rows=[['Fecha','Turno','Equipo','Empresa','Lote','Tara kg','Carga kg','Diferencia romana kg','Peso bruto kg','Cantidad baldes']];
+ list.forEach(r=>rows.push([r.date,r.shift,r.equipment,r.company,r.lot,r.tare,r.load,r.difference,r.gross,r.buckets.length]));
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=`carguio_${$('workDate').value}_${$('shift').value}.csv`;a.click();URL.revokeObjectURL(a.href);
+};
+$('shift').onchange=()=>{$('difference').value=$('shift').value==='Noche'?'600':'450';render();updateCalc()};
+$('difference').value='450';
+updateCalc();render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

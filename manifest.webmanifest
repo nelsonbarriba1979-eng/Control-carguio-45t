@@ -1,0 +1,9 @@
+{
+  "name": "Control de Carguío 45T",
+  "short_name": "Carguío 45T",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#173b32",
+  "description": "Registro y control de carga de camiones"
+}
