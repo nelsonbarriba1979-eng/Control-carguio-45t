@@ -2,221 +2,145 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>CARGUIO 45T</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#0A1F33">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0A1F33;color:white;padding:0 12px 110px}
-.topbar{background:#0B2F4A;padding:14px 16px;position:sticky;top:0;z-index:20;border-radius:0 0 16px 16px;display:flex;justify-content:space-between;align-items:center}
-.topbar h1{margin:0;font-size:22px}
-.topbar p{margin:2px 0 0;color:#BFD9E8;font-size:14px}
-.btn-puntos{background:#FFD700;border:none;width:52px;height:52px;border-radius:50%;font-size:28px;font-weight:900}
-.menu{display:none;position:absolute;right:12px;top:78px;background:white;color:#111;border-radius:16px;width:290px;z-index:30;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.menu button{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid #eee;padding:14px;font-size:18px;font-weight:700}
-.card{background:#122A44;border-radius:20px;padding:18px;margin-top:12px}
-h2{margin:0;font-size:26px}
-label{font-size:18px;display:block;margin-top:14px}
-input{width:100%;padding:14px;border:none;border-radius:12px;font-size:20px;font-weight:700;margin-top:6px}
-.amarillo{background:#FFD700}
-.drop{display:none;background:white;color:#111;border-radius:12px;margin-top:6px;max-height:150px;overflow:auto}
-.drop div{padding:12px 14px;border-bottom:1px solid #eee;font-size:19px;font-weight:700}
-.drop .add{background:#00C853;color:white}
-/* DESCUENTO */
-.desc-box{background:#3A2F00;border:3px solid #FFD700;border-radius:16px;padding:14px;margin-top:14px}
-.desc-box h3{margin:0;color:#FFD700;font-size:20px}
-.desc-box p{margin:4px 0;color:#BFD9E8;font-size:14px}
-.quick{display:flex;gap:8px;margin-top:10px}
-.quick button{flex:1;border:none;padding:12px;border-radius:12px;font-size:19px;font-weight:900;background:#1A3655;color:white}
-.quick button.activo{background:#FFD700;color:#111}
-.cargar{color:#FFD700;font-size:44px;font-weight:900;text-align:center;line-height:1.1;margin:12px 0}
-.pantalla{background:#1A3655;border-radius:14px;padding:14px}
-.pantalla .linea{color:#FFD700;font-size:23px;font-weight:900}
-.pantalla .sub{color:#BFD9E8;font-size:14px;margin:2px 0 10px}
-.planilla-txt{text-align:center;font-size:18px;margin-top:10px}
-.btn-guardar{background:#00C853;color:white;border:none;width:100%;padding:16px;border-radius:14px;font-size:22px;font-weight:900;margin-top:12px}
-/* SUBMENU LISTA ABAJO - OPCION 2 */
-.barra-lista{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#0B2F4A;border-top:4px solid #FFD700;padding:10px 12px 12px}
-.btn-ver-lista{background:#FFD700;color:#111;border:none;width:100%;padding:14px;border-radius:14px;font-size:19px;font-weight:900}
-.lista-panel{display:none;background:#122A44;border-radius:14px;padding:12px;margin-top:10px}
-.lista-panel h3{margin:0;font-size:19px}
-.lista-panel .total{color:#FFD700;font-size:19px;font-weight:900}
-.buscar{width:100%;padding:10px;border-radius:10px;border:none;font-size:17px;margin:8px 0}
-.tabla-wrap{max-height:190px;overflow:auto;background:#0B2F4A;border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:18px}
-th{background:#0B2F4A;padding:8px 6px;text-align:left;position:sticky;top:0}
-td{padding:10px 6px;border-bottom:1px solid #1A3655}
-td.carga{color:#FFD700;font-weight:900}
-.btn-pdf{background:#25D366;color:white;border:none;width:100%;padding:12px;border-radius:12px;font-size:17px;font-weight:900;margin-top:8px}
-.btn-pdf2{background:#1877F2;color:white;border:none;width:100%;padding:12px;border-radius:12px;font-size:17px;font-weight:900;margin-top:6px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:40;align-items:center;justify-content:center}
-.modal .box{background:white;color:#111;border-radius:18px;padding:20px;width:90%;max-width:380px}
-.modal button{width:100%;padding:14px;border:none;border-radius:12px;font-size:19px;font-weight:900;margin-top:10px}
-@media print{body{background:white;color:#111;padding:0}.topbar,.card,.barra-lista,.no-print{display:none!important}.print-only{display:block!important}}
-.print-only{display:none;background:white;color:#111;padding:20px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0A1F33;color:#fff;height:100dvh;overflow:hidden}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:520px;margin:0 auto;background:#0A1F33}
+header{background:#0B2F4A;padding:8px 12px;display:flex;align-items:center;gap:10px}
+header img{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#fff}
+header span{flex:1;font-size:14px;font-weight:bold;line-height:1.3}
+header button{background:none;border:0;color:#FFD700;font-size:24px}
+h1{padding:8px 12px 4px;font-size:20px}
+.form{flex:1;display:flex;flex-direction:column;gap:6px;padding:6px 12px 8px;min-height:0}
+label{font-size:17px;font-weight:bold}
+label.descuento{color:#FFD700}
+input,select{width:100%;height:100%;min-height:52px;border:0;border-radius:12px;padding:0 14px;font-size:26px;font-weight:bold;background:#fff;color:#111;outline:none}
+select{background:#FFD700}
+.field{flex:1;display:flex;flex-direction:column;gap:3px;min-height:0}
+.field.descuento input{background:#FFD700}
+.cargar{flex:1.6;background:#144A7A;border-radius:16px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.cargar .t{color:#00E676;font-size:34px;font-weight:900;line-height:1}
+.cargar .kg{color:#00E676;font-size:56px;font-weight:900;line-height:1.05}
+.cargar .p{color:#FFD700;font-size:20px;font-weight:bold;line-height:1.3;margin-top:6px}
+.cargar .pl{color:#FFD700;font-size:20px;font-weight:bold;line-height:1.3}
+.bottom{padding:0 12px 10px;display:flex;flex-direction:column;gap:8px}
+.btn-lista{background:#FFD700;color:#111;border:0;border-radius:12px;padding:12px;font-size:18px;font-weight:900}
+.btn-guardar{background:#00C853;color:#fff;border:0;border-radius:12px;padding:14px;font-size:20px;font-weight:900}
+.lista{display:none;flex-direction:column;gap:6px;padding:0 12px 10px;overflow:auto}
+.lista.abierta{display:flex}
+.item{background:#1A3655;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;font-size:16px;font-weight:bold}
+.item small{color:#BFD9E8}
+.total{background:#144A7A;border-radius:10px;padding:10px 12px;font-size:18px;font-weight:900;color:#00E676}
+.btn-borrar{background:#D32F2F;color:#fff;border:0;border-radius:12px;padding:12px;font-size:16px;font-weight:900}
+.config{background:#0B2F4A;border-radius:12px;padding:10px;display:none;gap:8px;flex-direction:column}
+.config.abierta{display:flex}
+.config .row{display:flex;gap:8px}
 </style>
 </head>
 <body>
-
-<div class="topbar">
-  <div><h1>CARGUIO 45T</h1><p id="turnoTxt">Turno Noche • 19:00 - 07:00 • Operador: <span id="opTop">Nelson Barriga</span></p></div>
-  <button class="btn-puntos" onclick="toggleMenu()">⋮</button>
-</div>
-<div class="menu" id="menu">
-  <button onclick="irNuevo()">🚛 Nuevo Camion</button>
-  <button onclick="irLista()">📋 Lista del Dia</button>
-  <button onclick="abrirTurno()">🌙 Cambiar Turno / Operador</button>
-  <button onclick="limpiar()">🧹 Limpiar Campos</button>
-  <button onclick="generarPDF()">📄 Enviar Planilla PDF</button>
-</div>
-
-<div class="card" id="secNuevo">
-  <h2>NUEVO CAMION</h2>
-  <label>👷 Operador de Turno - apreta para cambiar</label>
-  <input class="amarillo" id="operadorInput" value="Nelson Barriga" readonly onclick="toggleDrop('dropOp')">
-  <div class="drop" id="dropOp"></div>
-
-  <label>Empresa - apreta para desplegar</label>
-  <input class="amarillo" id="empresaInput" value="Nasar (MZ)" readonly onclick="toggleDrop('dropEmp')">
-  <div class="drop" id="dropEmp"></div>
-
-  <label>N Camion (letras y numeros) - Ej: A 102, 1364</label>
-  <input id="camion" value="A 102" placeholder="Ej: A 102">
-
-  <label>Lote - apreta para desplegar - Ej: 12A, 17</label>
-  <input class="amarillo" id="loteInput" value="12A" readonly onclick="toggleDrop('dropLote')">
-  <div class="drop" id="dropLote"></div>
-
-  <label>Tara que da el chofer (kg)</label>
-  <input id="tara" type="number" value="15610" oninput="calcular()">
-  <label>Peso Bruto (kg) - Lo que dice la pantalla</label>
-  <input id="bruto" type="number" value="45000" oninput="calcular()">
-
-  <div class="desc-box">
-    <h3>⬇ DESCUENTO A RESTAR - LO PUEDES CAMBIAR</h3>
-    <p>Si hoy es 600, 400, 300, 0... lo pones aqui. Apreta un boton o escribe.</p>
-    <div class="quick">
-      <button onclick="setDesc(0,this)">0</button>
-      <button onclick="setDesc(300,this)">300</button>
-      <button onclick="setDesc(400,this)">400</button>
-      <button class="activo" id="btn600" onclick="setDesc(600,this)">600</button>
+<div class="app">
+  <header>
+    <img src="logo.png" alt="CARGUIO">
+    <span id="tituloTop">CARGUIO 45T • Noche • Nelson • Desc: 600</span>
+    <button onclick="toggleConfig()">...</button>
+  </header>
+  <div class="config" id="config">
+    <div class="row">
+      <div style="flex:1"><label>Turno</label><select id="turno" onchange="cambiar()"><option>Noche</option><option>Día</option></select></div>
+      <div style="flex:1"><label>Tipo</label><select id="tipo" onchange="cambiar()"><option value="45">45T</option><option value="30">30T</option></select></div>
     </div>
-    <input id="desc" type="number" value="600" oninput="calcular();marcarDesc(this.value)" style="margin-top:10px">
+    <div class="row">
+      <div style="flex:1"><label>Nombre</label><input id="nombre" value="Nelson" oninput="cambiar()"></div>
+      <div style="flex:1"><label>Descuento base</label><input id="descBase" type="number" value="600" oninput="cambiar()"></div>
+    </div>
   </div>
-
-  <div class="cargar" id="cargarBig">CARGAR:<br>28.790 KG</div>
-  <div style="text-align:center;color:#FFD700;font-weight:900">PANTALLA:</div>
-  <div class="pantalla">
-    <div class="linea" id="l1">45.000 - 15.610 = 29.390</div>
-    <div class="sub">Bruto - Tara = Subtotal</div>
-    <div class="linea" id="l2">29.390 - 600 = 28.790</div>
-    <div class="sub">Subtotal - Descuento = A Cargar (solo en tu pantalla)</div>
+  <h1>NUEVO CAMION</h1>
+  <div class="form" id="form">
+    <div class="field"><label>Empresa</label><select id="empresa"><option>Nasar (MZ)</option><option>Agretoc</option><option>Otra</option></select></div>
+    <div class="field"><label>N Camion</label><input id="camion" type="number" inputmode="numeric"></div>
+    <div class="field"><label>Lote</label><select id="lote"><option>17</option><option>12A</option><option>12B</option><option>Otro</option></select></div>
+    <div class="field"><label>Tara</label><input id="tara" type="number" inputmode="numeric" oninput="calc()"></div>
+    <div class="field"><label>Peso Bruto</label><input id="bruto" type="number" inputmode="numeric" oninput="calc()"></div>
+    <div class="field descuento"><label class="descuento">Descuento</label><input id="desc" type="number" inputmode="numeric" oninput="calc()"></div>
+    <div class="cargar">
+      <div class="t">CARGAR:</div>
+      <div class="kg" id="cargar">0 KG</div>
+      <div class="p" id="pantalla">PANTALLA: 0 - 0 = 0</div>
+      <div class="pl" id="planilla">0 - 0 = 0 • PLANILLA: 0</div>
+    </div>
   </div>
-  <div class="planilla-txt" id="planillaTxt">PLANILLA: 45.000 - 15.610 = 29.390<br><span style="color:#BFD9E8;font-size:15px">(sin descuento)</span></div>
-  <button class="btn-guardar" onclick="guardar()">GUARDAR CAMION</button>
-</div>
-
-<div class="print-only" id="printArea">
-  <h1>PLANILLA CARGUIO 45T</h1>
-  <p id="printInfo"></p>
-  <table border="1" cellpadding="8" style="color:#111;width:100%"><thead><tr><th>Camion</th><th>Empresa</th><th>Lote</th><th>Tara</th><th>Carga</th></tr></thead><tbody id="printBody"></tbody></table>
-  <h2 id="printTotal"></h2>
-  <p>Carga = Bruto - Tara (sin descuento)</p>
-</div>
-
-<!-- MODAL TURNO / OPERADOR -->
-<div class="modal" id="modalTurno">
-  <div class="box">
-    <h2 style="margin:0">Cambiar Turno / Operador</h2>
-    <label>Turno</label>
-    <select id="selTurno" style="width:100%;padding:14px;border-radius:12px;font-size:19px"><option value="noche">🌙 Turno Noche 19:00 - 07:00</option><option value="dia">☀️ Turno Dia 07:00 - 19:00</option></select>
-    <label>Operador</label>
-    <select id="selOp" style="width:100%;padding:14px;border-radius:12px;font-size:19px"></select>
-    <button style="background:#00C853;color:white" onclick="guardarTurno()">GUARDAR</button>
-    <button style="background:#eee" onclick="cerrarTurno()">CANCELAR</button>
+  <div class="lista" id="lista"></div>
+  <div class="bottom">
+    <button class="btn-lista" onclick="toggleLista()">^ VER LISTA DEL DIA</button>
+    <button class="btn-guardar" onclick="guardar()">GUARDAR CAMION</button>
   </div>
 </div>
-
-<!-- BARRA LISTA OPCION 2 -->
-<div class="barra-lista">
-  <button class="btn-ver-lista" id="btnVerLista" onclick="toggleListaPanel()">▲ VER LISTA DEL DIA - <span id="cantTop">58</span> camiones • TOTAL: <span id="totalTop">1.716.220</span></button>
-  <div class="lista-panel" id="listaPanel">
-    <h3>📌 LISTA DEL DIA - <span id="listaTitulo">58 camiones</span></h3>
-    <div class="total" id="totalTxt">TOTAL PLANILLA: 1.716.220</div>
-    <input class="buscar" id="buscar" placeholder="🔍 Buscar camion... Ej: 1364, A 102" oninput="render()">
-    <div class="tabla-wrap"><table><thead><tr><th>Camion</th><th>Empresa</th><th>Lote</th><th>Tara</th><th>Carga</th></tr></thead><tbody id="tbody"></tbody></table></div>
-    <button class="btn-pdf" onclick="generarPDF()">📱 ENVIAR PDF POR WHATSAPP</button>
-    <button class="btn-pdf2" onclick="descargarPDF()">⬇ DESCARGAR PDF - Elegir Guardar como PDF</button>
-    <p style="color:#BFD9E8;font-size:14px;margin:8px 0 0">Solo 4 a la vista. Desliza dentro de la lista para ver los demas.</p>
-  </div>
-</div>
-
 <script>
-let turnoNoche=true;
-let operadores=["Nelson Barriga","Juan Perez","Carlos Diaz"];
-let empresas=["Nasar (MZ)","AGRETOC","TRANSPORTE JUAN"];
-let lotes=["12A","17","LOTE 3"];
-let camiones=[];
-for(let i=1;i<=58;i++){camiones.push({camion:i%3==0?'A '+(100+i):String(1300+i),empresa:i%2==0?'NASAR':'AGRETOC',lote:i%2==0?'17':'12A',tara:15000+i*10,carga:29000+i*20});}
-function fmt(n){return n.toLocaleString('es-CL')}
-function toggleMenu(){let m=document.getElementById('menu');m.style.display=m.style.display=='block'?'none':'block'}
-function toggleDrop(id){let el=document.getElementById(id);let open=el.style.display=='block';document.querySelectorAll('.drop').forEach(d=>d.style.display='none');if(!open)el.style.display='block'}
-function renderDrops(){
-  document.getElementById('dropOp').innerHTML=operadores.map(o=>`<div onclick="setVal('operadorInput','${o}');document.getElementById('opTop').innerText='${o}'">${o}</div>`).join('')+`<div class="add" onclick="agregar('operador')">+ AGREGAR NUEVO OPERADOR</div>`;
-  document.getElementById('dropEmp').innerHTML=empresas.map(e=>`<div onclick="setVal('empresaInput','${e}')">${e}</div>`).join('')+`<div class="add" onclick="agregar('empresa')">+ AGREGAR NUEVA EMPRESA</div>`;
-  document.getElementById('dropLote').innerHTML=lotes.map(l=>`<div onclick="setVal('loteInput','${l}')">${l}</div>`).join('')+`<div class="add" onclick="agregar('lote')">+ AGREGAR NUEVO LOTE</div>`;
-  document.getElementById('selOp').innerHTML=operadores.map(o=>`<option>${o}</option>`).join('');
+let datos = JSON.parse(localStorage.getItem('carguio_v3') || '[]');
+let listaAbierta = false;
+let descBase = 600, tipo = '45', turno = 'Noche', nombre = 'Nelson';
+function fmt(n){ return n.toLocaleString('es-CL'); }
+function cambiar(){
+  turno = document.getElementById('turno').value;
+  tipo = document.getElementById('tipo').value;
+  nombre = document.getElementById('nombre').value || 'Nelson';
+  descBase = parseInt(document.getElementById('descBase').value) || 0;
+  document.getElementById('desc').value = descBase;
+  document.getElementById('tituloTop').textContent = `CARGUIO ${tipo}T • ${turno} • ${nombre} • Desc: ${descBase}`;
+  calc();
 }
-function setVal(id,v){document.getElementById(id).value=v;document.querySelectorAll('.drop').forEach(d=>d.style.display='none')}
-function agregar(tipo){let n=prompt('Escribe el nuevo '+(tipo=='operador'?'operador':tipo=='empresa'?'nombre de empresa':'lote'));if(!n)return;if(tipo=='operador'){operadores.push(n);setVal('operadorInput',n);document.getElementById('opTop').innerText=n}if(tipo=='empresa'){empresas.push(n);setVal('empresaInput',n)}if(tipo=='lote'){lotes.push(n);setVal('loteInput',n)}renderDrops()}
-function irNuevo(){toggleMenu();window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>document.getElementById('empresaInput').focus(),600)}
-function irLista(){toggleMenu();document.getElementById('listaPanel').style.display='block';document.getElementById('btnVerLista').innerText='▼ OCULTAR LISTA DEL DIA';document.getElementById('listaPanel').scrollIntoView({behavior:'smooth'})}
-function toggleListaPanel(){let p=document.getElementById('listaPanel');let open=p.style.display=='block';p.style.display=open?'none':'block';document.getElementById('btnVerLista').innerText=open?'▲ VER LISTA DEL DIA - '+camiones.length+' camiones':'▼ OCULTAR LISTA DEL DIA'}
-function abrirTurno(){toggleMenu();document.getElementById('modalTurno').style.display='flex';document.getElementById('selTurno').value=turnoNoche?'noche':'dia';document.getElementById('selOp').value=document.getElementById('operadorInput').value}
-function cerrarTurno(){document.getElementById('modalTurno').style.display='none'}
-function guardarTurno(){turnoNoche=document.getElementById('selTurno').value=='noche';let op=document.getElementById('selOp').value;document.getElementById('operadorInput').value=op;document.getElementById('opTop').innerText=op;document.getElementById('turnoTxt').innerHTML=(turnoNoche?'Turno Noche • 19:00 - 07:00':'Turno Dia • 07:00 - 19:00')+' • Operador: <span id="opTop">'+op+'</span>';cerrarTurno()}
-function limpiar(){document.getElementById('camion').value='';document.getElementById('tara').value='';document.getElementById('bruto').value='';setDesc(600,document.getElementById('btn600'));calcular();document.getElementById('cargarBig').innerHTML='CARGAR:<br>0 KG';alert('Campos limpios. CARGAR en 0.')}
-function setDesc(v,btn){document.getElementById('desc').value=v;document.querySelectorAll('.quick button').forEach(b=>b.classList.remove('activo'));if(btn)btn.classList.add('activo');calcular()}
-function marcarDesc(v){document.querySelectorAll('.quick button').forEach(b=>b.classList.toggle('activo',b.innerText==String(v)))}
-function calcular(){
-  let bruto=parseFloat(document.getElementById('bruto').value)||0;
-  let tara=parseFloat(document.getElementById('tara').value)||0;
-  let desc=parseFloat(document.getElementById('desc').value)||0;
-  let sub=bruto-tara, carg=sub-desc;
-  if(!bruto&&!tara){document.getElementById('cargarBig').innerHTML='CARGAR:<br>0 KG';}
-  else{document.getElementById('cargarBig').innerHTML='CARGAR:<br>'+fmt(carg)+' KG';}
-  document.getElementById('l1').innerText=fmt(bruto)+' - '+fmt(tara)+' = '+fmt(sub);
-  document.getElementById('l2').innerText=fmt(sub)+' - '+fmt(desc)+' = '+fmt(carg);
-  document.getElementById('planillaTxt').innerHTML='PLANILLA: '+fmt(bruto)+' - '+fmt(tara)+' = '+fmt(sub)+'<br><span style="color:#BFD9E8;font-size:15px">(sin descuento)</span>';
-  return {sub,carg};
+function calc(){
+  let tara = parseInt(document.getElementById('tara').value) || 0;
+  let bruto = parseInt(document.getElementById('bruto').value) || 0;
+  let desc = parseInt(document.getElementById('desc').value) || 0;
+  let pantalla = bruto - tara; if(pantalla < 0) pantalla = 0;
+  let cargar = pantalla - desc; if(cargar < 0) cargar = 0;
+  document.getElementById('cargar').textContent = fmt(cargar) + ' KG';
+  document.getElementById('pantalla').textContent = `PANTALLA: ${fmt(bruto)} - ${fmt(tara)} = ${fmt(pantalla)}`;
+  document.getElementById('planilla').textContent = `${fmt(pantalla)} - ${fmt(desc)} = ${fmt(cargar)} • PLANILLA: ${fmt(pantalla)}`;
+  return {pantalla, cargar};
 }
 function guardar(){
-  let c=calcular();
-  camiones.unshift({camion:document.getElementById('camion').value||'S/N',empresa:document.getElementById('empresaInput').value.toUpperCase(),lote:document.getElementById('loteInput').value,tara:parseFloat(document.getElementById('tara').value)||0,carga:c.sub});
-  render(); alert('Camion guardado: '+document.getElementById('camion').value+' - Planilla '+fmt(c.sub));
+  let camion = document.getElementById('camion').value;
+  let tara = document.getElementById('tara').value;
+  let bruto = document.getElementById('bruto').value;
+  if(!camion || !tara || !bruto){ alert('Falta N Camion, Tara o Bruto'); return; }
+  let {pantalla, cargar} = calc();
+  datos.unshift({empresa: document.getElementById('empresa').value, camion, lote: document.getElementById('lote').value, tara, bruto, desc: document.getElementById('desc').value, pantalla, cargar});
+  localStorage.setItem('carguio_v3', JSON.stringify(datos));
+  document.getElementById('camion').value=''; document.getElementById('tara').value=''; document.getElementById('bruto').value='';
+  document.getElementById('desc').value = descBase; calc(); render();
+  document.getElementById('camion').focus();
 }
 function render(){
-  let q=(document.getElementById('buscar').value||'').toLowerCase();
-  let lista=camiones.filter(x=>(x.camion+' '+x.empresa+' '+x.lote).toLowerCase().includes(q));
-  let total=camiones.reduce((a,b)=>a+b.carga,0);
-  document.getElementById('listaTitulo').innerText=camiones.length+' camiones';
-  document.getElementById('totalTxt').innerText='TOTAL PLANILLA: '+fmt(total);
-  document.getElementById('cantTop').innerText=camiones.length;
-  document.getElementById('totalTop').innerText=fmt(total);
-  document.getElementById('tbody').innerHTML=lista.map(x=>`<tr><td>${x.camion}</td><td>${x.empresa}</td><td>${x.lote}</td><td>${fmt(x.tara)}</td><td class="carga">${fmt(x.carga)}</td></tr>`).join('');
+  let el = document.getElementById('lista');
+  if(!datos.length){ el.innerHTML = '<div class="item">Sin camiones hoy</div>'; return; }
+  let totalC = datos.reduce((a,b)=>a+b.cargar,0);
+  let totalP = datos.reduce((a,b)=>a+b.pantalla,0);
+  el.innerHTML = `<div class="total">TOTAL CARGAR: ${fmt(totalC)} KG • PLANILLA: ${fmt(totalP)} • ${datos.length} camiones</div>` +
+    datos.map(d=>`<div class="item"><span>${d.camion} | ${d.empresa} | ${d.lote}</span><span>${fmt(d.cargar)} <small>• ${fmt(d.pantalla)}</small></span></div>`).join('') +
+    `<button class="btn-borrar" onclick="borrar()">BORRAR LISTA DEL DIA</button>`;
 }
-function prepararPrint(){
-  let op=document.getElementById('operadorInput').value;
-  let turno=turnoNoche?'Turno Noche 19:00 - 07:00':'Turno Dia 07:00 - 19:00';
-  document.getElementById('printInfo').innerText='Fecha: 16 Dic 2026 • '+turno+' • Operador: '+op;
-  let total=camiones.reduce((a,b)=>a+b.carga,0);
-  document.getElementById('printBody').innerHTML=camiones.map(x=>`<tr><td>${x.camion}</td><td>${x.empresa}</td><td>${x.lote}</td><td>${fmt(x.tara)}</td><td>${fmt(x.carga)}</td></tr>`).join('');
-  document.getElementById('printTotal').innerText='TOTAL: '+fmt(total);
-  return {op,turno,total};
+function toggleLista(){
+  listaAbierta = !listaAbierta;
+  document.getElementById('lista').classList.toggle('abierta', listaAbierta);
+  document.getElementById('form').style.display = listaAbierta ? 'none' : 'flex';
+  document.querySelector('.btn-lista').textContent = listaAbierta ? 'v OCULTAR LISTA' : '^ VER LISTA DEL DIA';
+  if(listaAbierta) render();
 }
-function descargarPDF(){prepararPrint();alert('Ahora elige: Guardar como PDF (no tu impresora HP). En la ventana que se abre, donde dice Destino, elige Guardar como PDF.');window.print()}
-function generarPDF(){let d=prepararPrint();let txt='PLANILLA CARGUIO 45T - '+d.turno+' - Operador: '+d.op+' - Total: '+fmt(d.total)+' - Ya descargue el PDF, aqui va adjunto';window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
-renderDrops(); calcular(); render();
-document.addEventListener('click',e=>{if(!e.target.closest('.topbar')&&!e.target.closest('.menu'))document.getElementById('menu').style.display='none'});
+function toggleConfig(){ document.getElementById('config').classList.toggle('abierta'); }
+function borrar(){
+  if(!confirm('¿Borrar toda la lista del día?')) return;
+  datos = []; localStorage.removeItem('carguio_v3'); render();
+}
+document.getElementById('desc').value = 600;
+cambiar(); render();
 </script>
 </body>
 </html>
