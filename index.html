@@ -12,6 +12,7 @@
   label{font-size:18px}
   input,select{width:100%;padding:16px;border:none;border-radius:12px;font-size:22px;font-weight:700;margin:6px 0 14px}
   .cargar{color:#FFD700;font-size:52px;font-weight:900;text-align:center;line-height:1.1;margin:10px 0}
+  .titulo-pantalla{text-align:center;color:#FFD700;font-size:20px;font-weight:900}
   .pantalla{background:#1A3655;border-radius:14px;padding:14px;margin:10px 0}
   .pantalla .linea{color:#FFD700;font-size:24px;font-weight:900}
   .pantalla .sub{color:#BFD9E8;font-size:15px;margin:2px 0 10px}
@@ -28,7 +29,6 @@
 </style>
 </head>
 <body>
-
 <div class="card">
   <h2>2. NUEVO CAMION &nbsp; N Camion</h2>
   <input id="camion" value="1364">
@@ -39,10 +39,8 @@
   <input id="tara" type="number" value="15610" oninput="calcular()">
   <label>Peso Bruto (kg) - Lo que dice la pantalla</label>
   <input id="bruto" type="number" value="45000" oninput="calcular()">
-
   <div class="cargar" id="cargarBig">CARGAR:<br>28.790 KG</div>
-
-  <div style="text-align:center;color:#FFD700;font-size:20px;font-weight:900">PANTALLA:</div>
+  <div class="titulo-pantalla">PANTALLA:</div>
   <div class="pantalla">
     <div class="linea" id="l1">45.000 - 15.610 = 29.390</div>
     <div class="sub">Bruto - Tara = Subtotal</div>
@@ -50,20 +48,14 @@
     <div class="sub">Subtotal - 600 = A Cargar</div>
   </div>
   <div class="planilla-txt" id="planillaTxt">PLANILLA: 45.000 - 15.610 = 29.390<br><span>(sin -600)</span></div>
-
   <button class="btn-guardar" onclick="guardar()">GUARDAR CAMION</button>
 </div>
-
 <div class="lista">
   <h3 id="listaTitulo">LISTA DEL DIA - 4 camiones</h3>
   <div class="total" id="totalTxt">TOTAL PLANILLA: 118.760</div>
-  <table>
-    <tr><th>Camion</th><th>Empresa</th><th>Lote</th><th>Tara</th><th>Carga</th></tr>
-    <tbody id="tbody"></tbody>
-  </table>
+  <table><tr><th>Camion</th><th>Empresa</th><th>Lote</th><th>Tara</th><th>Carga</th></tr><tbody id="tbody"></tbody></table>
   <p style="color:#BFD9E8;font-size:14px">Carga en planilla sin -600</p>
 </div>
-
 <script>
 let camiones=[
  {camion:'A 102',empresa:'AGRETOC',lote:'12A',tara:15000,carga:30000},
