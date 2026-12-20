@@ -15,9 +15,9 @@ input,select{width:100%;height:54px;border:0;border-radius:10px;padding:0 12px;f
 select,.desc{background:#FFD700}
 .cargar{background:#144A7A;border-radius:14px;padding:12px;margin-top:10px}.kg{color:#00E676;font-size:46px;font-weight:900}.p{color:#FFD700;font-weight:900;margin-top:8px;line-height:1.4}
 .btn{width:100%;border:0;border-radius:10px;padding:13px;font-size:17px;font-weight:900;margin-top:9px}.amarillo{background:#FFD700}.verde{background:#00C853;color:#fff}
-#lista{display:none;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #444;padding:8px 4px;text-align:center}th{background:#0B2F4A}
+#lista{display:none;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #444;padding:8px 3px;text-align:center}th{background:#0B2F4A}tr:nth-child(even) td{background:#12365a}
 </style></head><body><div class="app">
-<header><img src="logo.png"><div><b>CARGUIO 45T • Noche</b><br><span id="operadorTop">Nelson barriga</span> • Desc: <span id="descTop">600</span></div>
+<header><img src="logo.png"><div><b>CARGUIO 45T • <span id="turnoTop"></span></b><br><span id="operadorTop">Nelson barriga</span> • Desc: <span id="descTop">600</span></div>
 <button onclick="menu.style.display=menu.style.display=='block'?'none':'block'">...</button>
 <div id="menu">
 <button onclick="verLista()">📋 VER LISTA DEL DIA</button>
@@ -42,7 +42,8 @@ select,.desc{background:#FFD700}
 <button class="btn verde" onclick="guardar()">GUARDAR CAMION</button></div>
 
 <div id="lista"><h3 id="encabezado"></h3><br>
-<table><thead><tr><th>Empresa</th><th>Camion</th><th>Lote</th><th>Tara</th><th>Carga</th></tr></thead><tbody id="tbody"></tbody></table>
+<table><thead><tr><th>N°</th><th>Empresa</th><th>Camion</th><th>Lote</th><th>Tara</th><th>Carga</th></tr></thead><tbody id="tbody"></tbody></table>
+<p id="total" style="margin-top:10px;font-weight:900"></p>
 <button class="btn amarillo" onclick="volver()">⬅ VOLVER</button>
 <button class="btn verde" onclick="enviarPDFWhatsApp()">💬 ENVIAR PDF POR WHATSAPP</button>
 <button class="btn amarillo" onclick="descargarPDF()">📄 DESCARGAR PDF</button></div>
@@ -50,10 +51,11 @@ select,.desc{background:#FFD700}
 <script>
 let reg=JSON.parse(localStorage.reg45||'[]');
 let operador=localStorage.operador45||'Nelson barriga';
-let empresas=JSON.parse(localStorage.empresasDia||'["Naszar","agretoc","mq"]');
+let empresas=JSON.parse(localStorage.empresasDia||'["Nazar","Agretoc","MQ"]');
 let lotes=JSON.parse(localStorage.lotesDia||'["6622","6612","6648"]');
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('es-CL');
-function pintar(){$('operadorTop').textContent=operador;
+let hora=new Date().getHours(), turno=(hora>=7&&hora<19)?'Dia':'Noche';
+function pintar(){$('operadorTop').textContent=operador;$('turnoTop').textContent=turno;
  $('empresa').innerHTML=empresas.map(e=>`<option>${e}</option>`).join('');
  $('lote').innerHTML=lotes.map(e=>`<option>${e}</option>`).join('');calc()}
 function calc(){let t=+$('tara').value||0,b=+$('bruto').value||0,d=+$('descuento').value||0,p=b-t,c=p-d;
@@ -63,35 +65,43 @@ function calc(){let t=+$('tara').value||0,b=+$('bruto').value||0,d=+$('descuento
 ['tara','bruto','descuento'].forEach(i=>$(i).oninput=calc);
 function guardar(){if(!$('camion').value)return alert('Falta N Camion');let r=calc();
  reg.push({e:$('empresa').value,c:$('camion').value,l:$('lote').value,t:r.t,carga:r.p});
- localStorage.reg45=JSON.stringify(reg);alert('Guardado');$('camion').value='';}
+ localStorage.reg45=JSON.stringify(reg);alert('Guardado N° '+reg.length);$('camion').value='';}
 function configOperador(){let n=prompt('Nombre del operador:',operador);if(n){operador=n;localStorage.operador45=n;pintar()}menu.style.display='none'}
 function configEmpresas(){let n=prompt('Empresas del dia separadas por coma:',empresas.join(', '));
  if(n){empresas=n.split(',').map(x=>x.trim()).filter(Boolean);localStorage.empresasDia=JSON.stringify(empresas);pintar()}menu.style.display='none'}
 function configLotes(){let n=prompt('Lotes del dia separados por coma:',lotes.join(', '));
  if(n){lotes=n.split(',').map(x=>x.trim()).filter(Boolean);localStorage.lotesDia=JSON.stringify(lotes);pintar()}menu.style.display='none'}
-function filas(){return reg.map(x=>[x.e,x.c,x.l,String(x.t),String(x.carga||x.planilla)])}
-function hacerPDF(){
+function filas(){return reg.map((x,i)=>[String(i+1),x.e,x.c,x.l,String(x.t),String(x.carga||x.planilla)])}
+function cargarLogo(){return new Promise(res=>{let img=new Image();img.crossOrigin='anonymous';
+ img.onload=()=>{let cv=document.createElement('canvas');cv.width=img.width;cv.height=img.height;
+ cv.getContext('2d').drawImage(img,0,0);res(cv.toDataURL('image/png'))};
+ img.onerror=()=>res(null);img.src='logo.png'})}
+async function hacerPDF(){
  const {jsPDF}=window.jspdf, doc=new jsPDF('p','mm','a4');
- doc.setFontSize(22);doc.setFont('helvetica','bold');doc.text('CARGUIO 45T',14,18);
+ let logo=await cargarLogo(); if(logo)doc.addImage(logo,'PNG',14,10,28,28);
+ doc.setFontSize(22);doc.setFont('helvetica','bold');doc.text('CARGUIO 45T',48,20);
  doc.setFontSize(13);doc.setFont('helvetica','normal');
- doc.text('Operador: '+operador+'   Fecha: '+new Date().toLocaleDateString('es-CL'),14,27);
- let cols=['Empresa','Camion','Lote','Tara','Carga'],w=[45,35,30,35,37],y=35;
- function fila(datos,titulo){let x=14;doc.setFontSize(13);doc.setFont('helvetica',titulo?'bold':'normal');
-  datos.forEach((d,i)=>{if(titulo){doc.setFillColor(11,47,74);doc.setTextColor(255)}else doc.setTextColor(0);
-   doc.rect(x,y,w[i],10,titulo?'FD':'D');doc.text(String(d),x+w[i]/2,y+7,{align:'center'});x+=w[i]});y+=10;
-  if(y>280){doc.addPage();y=15}}
- fila(cols,true);filas().forEach(f=>fila(f,false));
+ doc.text('Operador: '+operador,48,29);
+ doc.text('Fecha: '+new Date().toLocaleDateString('es-CL')+'   Turno: '+turno,48,36);
+ let cols=['N°','Empresa','Camion','Lote','Tara','Carga'],w=[14,42,32,28,32,34],y=44;
+ function fila(datos,titulo,par){let x=14;doc.setFontSize(13);doc.setFont('helvetica',titulo?'bold':'normal');
+  datos.forEach((d,i)=>{if(titulo){doc.setFillColor(11,47,74);doc.setTextColor(255)}
+   else{doc.setTextColor(0);if(par)doc.setFillColor(240,240,240)}
+   doc.rect(x,y,w[i],10,(titulo||par)?'FD':'D');doc.text(String(d),x+w[i]/2,y+7,{align:'center'});x+=w[i]});y+=10;
+  if(y>275){doc.addPage();y=15}}
+ fila(cols,true,false);filas().forEach((f,i)=>fila(f,false,i%2==1));
+ doc.setFont('helvetica','bold');doc.text('Total camiones: '+reg.length,14,y+8);
  return doc}
 async function enviarPDFWhatsApp(){menu.style.display='none';
- let blob=hacerPDF().output('blob');
+ let blob=(await hacerPDF()).output('blob');
  let file=new File([blob],'Carguio-45T.pdf',{type:'application/pdf'});
- if(navigator.canShare&&navigator.canShare({files:[file]})){
-  await navigator.share({files:[file],title:'CARGUIO 45T'})}
- else{descargarPDF();alert('Se descargo el PDF. Adjuntarlo en WhatsApp como Documento.')}}
-function descargarPDF(){menu.style.display='none';hacerPDF().save('Carguio-45T.pdf')}
+ if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'CARGUIO 45T'});
+ else descargarPDF()}
+async function descargarPDF(){menu.style.display='none';(await hacerPDF()).save('Carguio-45T.pdf')}
 function verLista(){menu.style.display='none';$('form').style.display='none';$('lista').style.display='block';
- $('encabezado').textContent='Operador: '+operador+' • '+new Date().toLocaleDateString('es-CL');
- $('tbody').innerHTML=reg.length?filas().map(f=>'<tr>'+f.map(d=>`<td>${d}</td>`).join('')+'</tr>').join(''):'<tr><td colspan="5">Sin registros</td></tr>'}
+ $('encabezado').textContent='Operador: '+operador+' • '+new Date().toLocaleDateString('es-CL')+' • '+turno;
+ $('tbody').innerHTML=reg.length?filas().map(f=>'<tr>'+f.map(d=>`<td>${d}</td>`).join('')+'</tr>').join(''):'<tr><td colspan="6">Sin registros</td></tr>';
+ $('total').textContent='Total camiones: '+reg.length}
 function volver(){$('lista').style.display='none';$('form').style.display='block'}
 function borrar(){if(confirm('¿Borrar lista?')){reg=[];localStorage.reg45='[]';verLista()}menu.style.display='none'}
 pintar();
