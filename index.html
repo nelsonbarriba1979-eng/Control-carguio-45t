@@ -2,12 +2,13 @@
 <html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>CARGUIO 45T</title><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
 body{background:#000;color:#fff}.app{max-width:520px;margin:0 auto;background:#0A1F33;min-height:100dvh;padding:10px;overflow-x:hidden}
 header{background:#0B2F4A;border-radius:12px;padding:8px;display:flex;align-items:center;gap:10px;position:relative;margin-bottom:10px}
 header img{width:56px;height:56px;border-radius:8px;background:#fff}header button{background:none;border:0;color:#FFD700;font-size:28px;margin-left:auto}
-#menu{display:none;position:absolute;top:65px;right:10px;background:#fff;border-radius:12px;width:270px;z-index:99;overflow:hidden}
+#menu{display:none;position:absolute;top:65px;right:10px;background:#fff;border-radius:12px;width:280px;z-index:99;overflow:hidden}
 #menu button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #ddd;padding:14px;font-size:15px;font-weight:900;color:#111}
 label{font-size:16px;font-weight:900;display:block;margin:9px 0 4px}
 input,select{width:100%;height:54px;border:0;border-radius:10px;padding:0 12px;font-size:24px;font-weight:900;background:#fff;color:#111}
@@ -23,8 +24,8 @@ select,.desc{background:#FFD700}
 <button onclick="configOperador()">👷 AGREGAR OPERADOR</button>
 <button onclick="configEmpresas()">🏢 EMPRESAS DEL DIA</button>
 <button onclick="configLotes()">📦 LOTES DEL DIA</button>
-<button onclick="enviarWhatsApp()">💬 ENVIAR LISTA POR WHATSAPP</button>
-<button onclick="enviarPDF()">📄 ENVIAR / GUARDAR PDF</button>
+<button onclick="enviarPDFWhatsApp()">💬 ENVIAR PDF POR WHATSAPP</button>
+<button onclick="descargarPDF()">📄 DESCARGAR PDF</button>
 <button onclick="borrar()">🗑 BORRAR LISTA DEL DIA</button>
 <button onclick="menu.style.display='none'">⬅ CERRAR MENU</button>
 </div></header>
@@ -33,7 +34,7 @@ select,.desc{background:#FFD700}
 <label>Empresa ▼ elige</label><select id="empresa"></select>
 <label>N Camion</label><input id="camion" placeholder="1363">
 <label>Lote ▼ elige</label><select id="lote"></select>
-<label>Tara</label><input id="tara" type="number" value="15700">
+<label>Tara</label><input id="tara" type="number" value="15250">
 <label>Peso Bruto</label><input id="bruto" type="number" value="45000">
 <label style="color:#FFD700">Descuento</label><input class="desc" id="descuento" type="number" value="600">
 <div class="cargar"><div style="color:#00E676;font-size:32px;font-weight:900">CARGAR:</div><div class="kg" id="kg"></div><div class="p" id="detalle"></div></div>
@@ -43,14 +44,14 @@ select,.desc{background:#FFD700}
 <div id="lista"><h3 id="encabezado"></h3><br>
 <table><thead><tr><th>Empresa</th><th>Camion</th><th>Lote</th><th>Tara</th><th>Carga</th></tr></thead><tbody id="tbody"></tbody></table>
 <button class="btn amarillo" onclick="volver()">⬅ VOLVER</button>
-<button class="btn verde" onclick="enviarWhatsApp()">💬 ENVIAR POR WHATSAPP</button>
-<button class="btn amarillo" onclick="enviarPDF()">📄 PDF</button></div>
+<button class="btn verde" onclick="enviarPDFWhatsApp()">💬 ENVIAR PDF POR WHATSAPP</button>
+<button class="btn amarillo" onclick="descargarPDF()">📄 DESCARGAR PDF</button></div>
 </div>
 <script>
 let reg=JSON.parse(localStorage.reg45||'[]');
 let operador=localStorage.operador45||'Nelson barriga';
-let empresas=JSON.parse(localStorage.empresasDia||'["Naszar","Agretoc"]');
-let lotes=JSON.parse(localStorage.lotesDia||'["6622"]');
+let empresas=JSON.parse(localStorage.empresasDia||'["Naszar","agretoc","mq"]');
+let lotes=JSON.parse(localStorage.lotesDia||'["6622","6612","6648"]');
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('es-CL');
 function pintar(){$('operadorTop').textContent=operador;
  $('empresa').innerHTML=empresas.map(e=>`<option>${e}</option>`).join('');
@@ -68,14 +69,29 @@ function configEmpresas(){let n=prompt('Empresas del dia separadas por coma:',em
  if(n){empresas=n.split(',').map(x=>x.trim()).filter(Boolean);localStorage.empresasDia=JSON.stringify(empresas);pintar()}menu.style.display='none'}
 function configLotes(){let n=prompt('Lotes del dia separados por coma:',lotes.join(', '));
  if(n){lotes=n.split(',').map(x=>x.trim()).filter(Boolean);localStorage.lotesDia=JSON.stringify(lotes);pintar()}menu.style.display='none'}
-function textoLista(){let s=`CARGUIO 45T\nOperador: ${operador}\nFecha: ${new Date().toLocaleDateString('es-CL')}\n\nEmpresa | Camion | Lote | Tara | Carga\n`;
- reg.forEach(x=>s+=`${x.e} | ${x.c} | ${x.l} | ${x.t} | ${x.carga||x.planilla}\n`);return s}
-function enviarWhatsApp(){menu.style.display='none';window.open('https://wa.me/?text='+encodeURIComponent(textoLista()))}
-function enviarPDF(){menu.style.display='none';let w=window.open('','_blank');
- w.document.write(`<h2>CARGUIO 45T</h2><p>Operador: ${operador}</p><pre>${textoLista()}</pre><script>print()<\/script>`);w.document.close()}
+function filas(){return reg.map(x=>[x.e,x.c,x.l,String(x.t),String(x.carga||x.planilla)])}
+function hacerPDF(){
+ const {jsPDF}=window.jspdf, doc=new jsPDF('p','mm','a4');
+ doc.setFontSize(22);doc.setFont('helvetica','bold');doc.text('CARGUIO 45T',14,18);
+ doc.setFontSize(13);doc.setFont('helvetica','normal');
+ doc.text('Operador: '+operador+'   Fecha: '+new Date().toLocaleDateString('es-CL'),14,27);
+ let cols=['Empresa','Camion','Lote','Tara','Carga'],w=[45,35,30,35,37],y=35;
+ function fila(datos,titulo){let x=14;doc.setFontSize(13);doc.setFont('helvetica',titulo?'bold':'normal');
+  datos.forEach((d,i)=>{if(titulo){doc.setFillColor(11,47,74);doc.setTextColor(255)}else doc.setTextColor(0);
+   doc.rect(x,y,w[i],10,titulo?'FD':'D');doc.text(String(d),x+w[i]/2,y+7,{align:'center'});x+=w[i]});y+=10;
+  if(y>280){doc.addPage();y=15}}
+ fila(cols,true);filas().forEach(f=>fila(f,false));
+ return doc}
+async function enviarPDFWhatsApp(){menu.style.display='none';
+ let blob=hacerPDF().output('blob');
+ let file=new File([blob],'Carguio-45T.pdf',{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  await navigator.share({files:[file],title:'CARGUIO 45T'})}
+ else{descargarPDF();alert('Se descargo el PDF. Adjuntarlo en WhatsApp como Documento.')}}
+function descargarPDF(){menu.style.display='none';hacerPDF().save('Carguio-45T.pdf')}
 function verLista(){menu.style.display='none';$('form').style.display='none';$('lista').style.display='block';
  $('encabezado').textContent='Operador: '+operador+' • '+new Date().toLocaleDateString('es-CL');
- $('tbody').innerHTML=reg.length?reg.map(x=>`<tr><td>${x.e}</td><td>${x.c}</td><td>${x.l}</td><td>${x.t}</td><td>${x.carga||x.planilla}</td></tr>`).join(''):'<tr><td colspan="5">Sin registros</td></tr>'}
+ $('tbody').innerHTML=reg.length?filas().map(f=>'<tr>'+f.map(d=>`<td>${d}</td>`).join('')+'</tr>').join(''):'<tr><td colspan="5">Sin registros</td></tr>'}
 function volver(){$('lista').style.display='none';$('form').style.display='block'}
 function borrar(){if(confirm('¿Borrar lista?')){reg=[];localStorage.reg45='[]';verLista()}menu.style.display='none'}
 pintar();
