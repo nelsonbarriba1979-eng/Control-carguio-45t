@@ -4,19 +4,19 @@
 <title>CARGUIO 45T</title><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#000;color:#fff}.app{max-width:520px;margin:0 auto;background:#0A1F33;min-height:100dvh;padding:10px}
+body{background:#000;color:#fff}.app{max-width:520px;margin:0 auto;background:#0A1F33;min-height:100dvh;padding:10px;overflow-x:hidden}
 header{background:#0B2F4A;border-radius:12px;padding:8px;display:flex;align-items:center;gap:10px;position:relative;margin-bottom:10px}
 header img{width:56px;height:56px;border-radius:8px;background:#fff}header button{background:none;border:0;color:#FFD700;font-size:28px;margin-left:auto}
 #menu{display:none;position:absolute;top:65px;right:10px;background:#fff;border-radius:12px;width:270px;z-index:99;overflow:hidden}
 #menu button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #ddd;padding:14px;font-size:15px;font-weight:900;color:#111}
 label{font-size:16px;font-weight:900;display:block;margin:9px 0 4px}
 input,select{width:100%;height:54px;border:0;border-radius:10px;padding:0 12px;font-size:24px;font-weight:900;background:#fff;color:#111}
-select{background:#FFD700}.desc{background:#FFD700}
+select,.desc{background:#FFD700}
 .cargar{background:#144A7A;border-radius:14px;padding:12px;margin-top:10px}.kg{color:#00E676;font-size:46px;font-weight:900}.p{color:#FFD700;font-weight:900;margin-top:8px;line-height:1.4}
 .btn{width:100%;border:0;border-radius:10px;padding:13px;font-size:17px;font-weight:900;margin-top:9px}.amarillo{background:#FFD700}.verde{background:#00C853;color:#fff}
-#lista{display:none;overflow-x:auto;margin-top:10px}table{border-collapse:collapse;min-width:680px;width:100%;font-size:13px}th,td{border:1px solid #444;padding:6px;text-align:center}th{background:#0B2F4A}
+#lista{display:none;margin-top:10px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #444;padding:8px 4px;text-align:center}th{background:#0B2F4A}
 </style></head><body><div class="app">
-<header><img src="logo.png"><div><b>CARGUIO 45T • <span id="turno">Noche</span></b><br><span id="operadorTop">Nelson</span> • Desc: <span id="descTop">600</span></div>
+<header><img src="logo.png"><div><b>CARGUIO 45T • Noche</b><br><span id="operadorTop">Nelson barriga</span> • Desc: <span id="descTop">600</span></div>
 <button onclick="menu.style.display=menu.style.display=='block'?'none':'block'">...</button>
 <div id="menu">
 <button onclick="verLista()">📋 VER LISTA DEL DIA</button>
@@ -40,43 +40,42 @@ select{background:#FFD700}.desc{background:#FFD700}
 <button class="btn amarillo" onclick="verLista()">^ VER LISTA DEL DIA</button>
 <button class="btn verde" onclick="guardar()">GUARDAR CAMION</button></div>
 
-<div id="lista"><h3 id="encabezado"></h3><br><table><thead><tr><th>Empresa</th><th>Camion</th><th>Lote</th><th>Tara</th><th>Bruto</th><th>Cargar</th><th>Planilla</th><th>Hora</th></tr></thead><tbody id="tbody"></tbody></table>
+<div id="lista"><h3 id="encabezado"></h3><br>
+<table><thead><tr><th>Empresa</th><th>Camion</th><th>Lote</th><th>Tara</th><th>Carga</th></tr></thead><tbody id="tbody"></tbody></table>
 <button class="btn amarillo" onclick="volver()">⬅ VOLVER</button>
 <button class="btn verde" onclick="enviarWhatsApp()">💬 ENVIAR POR WHATSAPP</button>
 <button class="btn amarillo" onclick="enviarPDF()">📄 PDF</button></div>
 </div>
 <script>
 let reg=JSON.parse(localStorage.reg45||'[]');
-let operador=localStorage.operador45||'Nelson';
-let empresas=JSON.parse(localStorage.empresasDia||'["Nasar (MZ)","Agretoc"]');
-let lotes=JSON.parse(localStorage.lotesDia||'["17","18"]');
+let operador=localStorage.operador45||'Nelson barriga';
+let empresas=JSON.parse(localStorage.empresasDia||'["Naszar","Agretoc"]');
+let lotes=JSON.parse(localStorage.lotesDia||'["6622"]');
 const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('es-CL');
-function pintar(){ $('operadorTop').textContent=operador;
+function pintar(){$('operadorTop').textContent=operador;
  $('empresa').innerHTML=empresas.map(e=>`<option>${e}</option>`).join('');
- $('lote').innerHTML=lotes.map(e=>`<option>${e}</option>`).join(''); calc(); }
+ $('lote').innerHTML=lotes.map(e=>`<option>${e}</option>`).join('');calc()}
 function calc(){let t=+$('tara').value||0,b=+$('bruto').value||0,d=+$('descuento').value||0,p=b-t,c=p-d;
- $('kg').textContent=fmt(c)+' KG'; $('descTop').textContent=d;
+ $('kg').textContent=fmt(c)+' KG';$('descTop').textContent=d;
  $('detalle').innerHTML=`PANTALLA: ${fmt(b)} - ${fmt(t)} = ${fmt(p)}<br>${fmt(p)} - ${fmt(d)} = ${fmt(c)} • PLANILLA: ${fmt(p)}`;
  return{t,b,d,p,c}}
 ['tara','bruto','descuento'].forEach(i=>$(i).oninput=calc);
 function guardar(){if(!$('camion').value)return alert('Falta N Camion');let r=calc();
- reg.push({e:$('empresa').value,c:$('camion').value,l:$('lote').value,t:r.t,b:r.b,cargar:r.c,planilla:r.p,h:new Date().toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'})});
- localStorage.reg45=JSON.stringify(reg);alert('Guardado '+fmt(r.c)+' KG');$('camion').value='';}
+ reg.push({e:$('empresa').value,c:$('camion').value,l:$('lote').value,t:r.t,carga:r.p});
+ localStorage.reg45=JSON.stringify(reg);alert('Guardado');$('camion').value='';}
 function configOperador(){let n=prompt('Nombre del operador:',operador);if(n){operador=n;localStorage.operador45=n;pintar()}menu.style.display='none'}
-function configEmpresas(){let n=prompt('Empresas del dia separadas por coma:\nEj: Nasar (MZ), Agretoc, MQ, MCD',empresas.join(', '));
+function configEmpresas(){let n=prompt('Empresas del dia separadas por coma:',empresas.join(', '));
  if(n){empresas=n.split(',').map(x=>x.trim()).filter(Boolean);localStorage.empresasDia=JSON.stringify(empresas);pintar()}menu.style.display='none'}
-function configLotes(){let n=prompt('Lotes del dia separados por coma:\nEj: 17, 18, 25, 33',lotes.join(', '));
+function configLotes(){let n=prompt('Lotes del dia separados por coma:',lotes.join(', '));
  if(n){lotes=n.split(',').map(x=>x.trim()).filter(Boolean);localStorage.lotesDia=JSON.stringify(lotes);pintar()}menu.style.display='none'}
-function textoLista(){let f=new Date().toLocaleDateString('es-CL');
- let s=`CARGUIO 45T\nOperador: ${operador}\nFecha: ${f}\n\n`;
- reg.forEach((x,i)=>s+=`${i+1}. ${x.e} | Camion ${x.c} | Lote ${x.l} | Tara ${x.t} | Planilla ${x.planilla}\n`);
- return s}
+function textoLista(){let s=`CARGUIO 45T\nOperador: ${operador}\nFecha: ${new Date().toLocaleDateString('es-CL')}\n\nEmpresa | Camion | Lote | Tara | Carga\n`;
+ reg.forEach(x=>s+=`${x.e} | ${x.c} | ${x.l} | ${x.t} | ${x.carga||x.planilla}\n`);return s}
 function enviarWhatsApp(){menu.style.display='none';window.open('https://wa.me/?text='+encodeURIComponent(textoLista()))}
 function enviarPDF(){menu.style.display='none';let w=window.open('','_blank');
- w.document.write(`<h2>CARGUIO 45T</h2><p>Operador: ${operador}<br>Fecha: ${new Date().toLocaleDateString('es-CL')}</p><pre>${textoLista()}</pre><script>print()<\/script>`);w.document.close()}
+ w.document.write(`<h2>CARGUIO 45T</h2><p>Operador: ${operador}</p><pre>${textoLista()}</pre><script>print()<\/script>`);w.document.close()}
 function verLista(){menu.style.display='none';$('form').style.display='none';$('lista').style.display='block';
  $('encabezado').textContent='Operador: '+operador+' • '+new Date().toLocaleDateString('es-CL');
- $('tbody').innerHTML=reg.length?reg.map(x=>`<tr><td>${x.e}</td><td>${x.c}</td><td>${x.l}</td><td>${x.t}</td><td>${x.b}</td><td>${x.cargar}</td><td>${x.planilla}</td><td>${x.h}</td></tr>`).join(''):'<tr><td colspan="8">Sin registros</td></tr>'}
+ $('tbody').innerHTML=reg.length?reg.map(x=>`<tr><td>${x.e}</td><td>${x.c}</td><td>${x.l}</td><td>${x.t}</td><td>${x.carga||x.planilla}</td></tr>`).join(''):'<tr><td colspan="5">Sin registros</td></tr>'}
 function volver(){$('lista').style.display='none';$('form').style.display='block'}
 function borrar(){if(confirm('¿Borrar lista?')){reg=[];localStorage.reg45='[]';verLista()}menu.style.display='none'}
 pintar();
