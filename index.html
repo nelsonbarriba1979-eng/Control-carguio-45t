@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>CARGUIO 45T</title><link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
+<title>CARGUIO 45T</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0A1F33">
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
@@ -29,7 +32,6 @@ select,.desc{background:#FFD700}
 <button onclick="borrar()">🗑 BORRAR LISTA DEL DIA</button>
 <button onclick="menu.style.display='none'">⬅ CERRAR MENU</button>
 </div></header>
-
 <div id="form"><h2>NUEVO CAMION</h2>
 <label>Empresa ▼ elige</label><select id="empresa"></select>
 <label>N Camion</label><input id="camion" placeholder="1363">
@@ -40,7 +42,6 @@ select,.desc{background:#FFD700}
 <div class="cargar"><div style="color:#00E676;font-size:32px;font-weight:900">CARGAR:</div><div class="kg" id="kg"></div><div class="p" id="detalle"></div></div>
 <button class="btn amarillo" onclick="verLista()">^ VER LISTA DEL DIA</button>
 <button class="btn verde" onclick="guardar()">GUARDAR CAMION</button></div>
-
 <div id="lista"><h3 id="encabezado"></h3><br>
 <table><thead><tr><th>N°</th><th>Empresa</th><th>Camion</th><th>Lote</th><th>Tara</th><th>Carga</th></tr></thead><tbody id="tbody"></tbody></table>
 <p id="total" style="margin-top:10px;font-weight:900"></p>
@@ -49,6 +50,7 @@ select,.desc{background:#FFD700}
 <button class="btn amarillo" onclick="descargarPDF()">📄 DESCARGAR PDF</button></div>
 </div>
 <script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 let reg=JSON.parse(localStorage.reg45||'[]');
 let operador=localStorage.operador45||'Nelson barriga';
 let empresas=JSON.parse(localStorage.empresasDia||'["Nazar","Agretoc","MQ"]');
